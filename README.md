@@ -25,7 +25,7 @@ iwr https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/install.ps1 
 ## Install by hand
 
 1. Close Minecraft and the launcher. Get the Fabric installer from <https://fabricmc.net/use/>, run it, set the Minecraft version to 26.3 and press Install.
-2. Download `Gunplay-0.13.0-for-friends.zip` from the [latest release](https://github.com/xSeBaZz/gunplay-download/releases/latest) and unpack it.
+2. Download [Gunplay-for-friends.zip](https://github.com/xSeBaZz/gunplay-download/raw/main/files/Gunplay-for-friends.zip) (always the newest version) and unpack it.
 3. Press Windows + R, type `%appdata%\.minecraft` and press Enter. Copy both files from the zip's `mods` folder into the `mods` folder there (make it if it is missing, and move other mods out first).
 4. Open the launcher, pick the Fabric profile (its name has 26.3 in it) and press Play.
 
@@ -39,7 +39,7 @@ With another launcher (Prism, Modrinth app, CurseForge): make a Minecraft 26.3 i
 
 ## What is in the download
 
-- `gunplay-0.13.0.jar`: the mod. SHA-256 `26610e9ef524ab5766788d5b9e90857d343f9f7d53d6545f5264d0dfe1ef0d4f`.
+- [`files/gunplay-0.13.0.jar`](files/gunplay-0.13.0.jar): the mod. SHA-256 `26610e9ef524ab5766788d5b9e90857d343f9f7d53d6545f5264d0dfe1ef0d4f`.
 - Fabric API 0.165.0+26.3 by the FabricMC project (Apache License 2.0). The scripts fetch it from Fabric's own server; the zip holds an unchanged copy with its licence.
 - Fabric Loader 0.20.1 comes from Fabric's own server as well.
 

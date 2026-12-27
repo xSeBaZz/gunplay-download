@@ -5,7 +5,7 @@
   "files": [
     {
       "name": "gunplay-0.13.0.jar",
-      "url": "https://github.com/xSeBaZz/gunplay-download/releases/download/v0.13.0/gunplay-0.13.0.jar",
+      "url": "https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/files/gunplay-0.13.0.jar",
       "sha256": "26610E9EF524AB5766788D5B9E90857D343F9F7D53D6545F5264D0DFE1EF0D4F"
     },
     {
