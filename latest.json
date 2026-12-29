@@ -1,12 +1,12 @@
 {
-  "version": "0.13.0",
+  "version": "0.21.0",
   "minecraft": "26.3",
   "loader": "0.20.1",
   "files": [
     {
-      "name": "gunplay-0.13.0.jar",
-      "url": "https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/files/gunplay-0.13.0.jar",
-      "sha256": "26610E9EF524AB5766788D5B9E90857D343F9F7D53D6545F5264D0DFE1EF0D4F"
+      "name": "gunplay-0.21.0.jar",
+      "url": "https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/files/gunplay-0.21.0.jar",
+      "sha256": "0FD29CC268D46AFCEC18B1B3A124C98F7C3F57FDF9A9EFB70C7E66E4AB5CA6D0"
     },
     {
       "name": "fabric-api-0.165.0+26.3.jar",
