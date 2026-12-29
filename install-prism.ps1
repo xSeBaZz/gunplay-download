@@ -81,15 +81,27 @@ try {
 
     # the instance
     $home1 = Join-Path $instances 'Gunplay'
-    $mark = Join-Path $home1 'gunplay-installer.txt'
-    if ((Test-Path -LiteralPath $home1) -and -not (Test-Path -LiteralPath $mark)) {
-        throw "There is already an instance folder $home1 that this script did not make. Rename or remove it in Prism, then run this again."
+    $adopted = $false                                   # made by hand or imported from the zip: only its files are swapped
+    if (-not (Test-Path -LiteralPath (Join-Path $home1 'gunplay-installer.txt'))) {
+        foreach ($name in 'Gunplay', 'Gunplay-Prism') {
+            foreach ($inner in 'minecraft', '.minecraft') {
+                $there = Join-Path (Join-Path (Join-Path $instances $name) $inner) 'mods'
+                if (-not $adopted -and (Test-Path -LiteralPath $there) -and (Get-ChildItem -LiteralPath $there -Filter 'gunplay-*.jar')) {
+                    $home1 = Join-Path $instances $name
+                    $adopted = $true
+                }
+            }
+        }
+        if (-not $adopted -and (Test-Path -LiteralPath $home1)) {
+            throw "There is already an instance folder $home1 without Gunplay in it, which this script did not make. Rename or remove it in Prism, then run this again."
+        }
     }
+    $mark = Join-Path $home1 'gunplay-installer.txt'
     $game = Join-Path $home1 'minecraft'
     if (Test-Path -LiteralPath (Join-Path $home1 '.minecraft')) { $game = Join-Path $home1 '.minecraft' }
     $mods = Join-Path $game 'mods'
     $null = New-Item -ItemType Directory -Force -Path $mods
-    [IO.File]::WriteAllText($mark, "Made by install-prism.ps1 from github.com/xSeBaZz/gunplay-download`n", $utf8)
+    if (-not $adopted) { [IO.File]::WriteAllText($mark, "Made by install-prism.ps1 from github.com/xSeBaZz/gunplay-download`n", $utf8) }
     Get-ChildItem -LiteralPath $mods -File | Where-Object { $_.Name -like 'gunplay-*.jar*' -or $_.Name -like 'fabric-api-*.jar*' } | Remove-Item -Force
     foreach ($f in $latest.files) { Copy-Item -LiteralPath (Join-Path $temp $f.name) -Destination $mods }
 
@@ -98,13 +110,16 @@ try {
         '{ "uid": "' + $c.uid + '", "version": "' + $c.version + '"' + $(if ($c.important) { ', "important": true' }) + $(if ($c.dependencyOnly) { ', "dependencyOnly": true' }) + ' }'
     }
     $pack = '{ "formatVersion": 1, "components": [ ' + ($parts -join ', ') + ' ] }'
-    [IO.File]::WriteAllText((Join-Path $home1 'mmc-pack.json'), $pack, $utf8)
+    $packFile = Join-Path $home1 'mmc-pack.json'
+    if (-not $adopted -or -not (Test-Path -LiteralPath $packFile) -or -not [IO.File]::ReadAllText($packFile).Contains('"' + $latest.minecraft + '"')) {
+        [IO.File]::WriteAllText($packFile, $pack, $utf8)
+    }
     $settings = Join-Path $home1 'instance.cfg'
     if (-not (Test-Path -LiteralPath $settings)) {
         [IO.File]::WriteAllText($settings, "[General]`nConfigVersion=1.2`nInstanceType=OneSix`niconKey=default`nname=Gunplay`n", $utf8)
     }
     Write-Host ""
-    Write-Host "Done. Open Prism Launcher, log in with the Microsoft account that owns Minecraft: Java Edition,"
+    Write-Host "Done: Gunplay $($latest.version). Open Prism Launcher, log in with the Microsoft account that owns Minecraft: Java Edition,"
     Write-Host "pick ""Gunplay"" and press Launch. The first start downloads Minecraft and Java."
     if ($prism) { Write-Host "Prism: $prism" }
     Write-Host "Instance: $home1"

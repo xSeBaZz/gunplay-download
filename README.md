@@ -1,14 +1,14 @@
 # Gunplay
 
-A Minecraft mod about guns that feel good to shoot, and rounds of zombies to shoot them at. This is a test version for friends: **Gunplay 0.21.0** for **Minecraft: Java Edition 26.3** with Fabric.
+A Minecraft mod about guns that feel good to shoot, and rounds of zombies to shoot them at. This is a test version for friends: **Gunplay 0.27.0** for **Minecraft: Java Edition 26.3** with Fabric.
 
 You need your own Minecraft: Java Edition account. Everybody who plays together needs the same Gunplay version.
 
-## Install with an AI (Windows, from nothing)
+## Install or update with an AI (Windows)
 
 If you have an AI that can run commands on your computer (Claude Code, for example), paste this:
 
-> Set up the Minecraft mod Gunplay on this computer, from nothing: Prism Launcher, a separate Gunplay instance and the mod. Follow https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/AI-INSTALL.md step by step. Read the script before you run it, leave my other Minecraft alone, never ask for my password, and tell me when I can log in and press Launch.
+> Install or update the Minecraft mod Gunplay on this PC. Follow "Windows with Prism Launcher" in https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/AI-INSTALL.md. It works from nothing and for updates, so do not ask me about what you can check yourself. Do not touch any other Minecraft, never ask for my password, and tell me when I can press Launch.
 
 It installs [Prism Launcher](https://prismlauncher.org) if you do not have it and makes an instance called "Gunplay" with Minecraft 26.3, Fabric and the mod. Your ordinary Minecraft and other instances are left alone. A chat AI that cannot run commands can only talk you through the steps by hand below.
 
@@ -37,7 +37,7 @@ iwr https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/install.ps1 
 
 ## Update from an older version
 
-Close the game and the launcher, then use the same prompt or the same command as before. The old Gunplay file is replaced, your settings and worlds are kept. If you imported the zip in Prism by hand: open the instance, **Edit**, **Mods**, remove the old Gunplay and add the [new file](files).
+Close the game and the launcher, then use the same prompt or the same command as before, also if you imported the zip in Prism by hand. The old Gunplay file is replaced, your settings and worlds are kept.
 
 ## Install by hand with the official Minecraft Launcher
 
@@ -57,7 +57,7 @@ With another launcher (Modrinth app, CurseForge): make a Minecraft 26.3 instance
 
 ## What is in the download
 
-- [`files/gunplay-0.21.0.jar`](files/gunplay-0.21.0.jar): the mod. SHA-256 `0fd29cc268d46afcec18b1b3a124c98f7c3f57fdf9a9efb70c7e66e4ab5ca6d0`.
+- [`files/gunplay-0.27.0.jar`](files/gunplay-0.27.0.jar): the mod. SHA-256 `471f451de04998b2f071d1c366b520f3ef821ca4a47f0330e3b857416cb205ec`.
 - Fabric API 0.165.0+26.3 by the FabricMC project (Apache License 2.0). The scripts fetch it from Fabric's own server; the zip holds an unchanged copy with its licence.
 - Fabric Loader 0.20.1 comes from Fabric's own server as well.
 

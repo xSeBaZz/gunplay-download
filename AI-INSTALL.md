@@ -4,7 +4,7 @@ You are helping a person install the Minecraft mod **Gunplay** so they can join 
 
 ## What the result must be
 
-- Minecraft: Java Edition **26.3** with **Fabric Loader 0.20.1** (0.19.0 or newer works), **Fabric API 0.165.0+26.3** and **gunplay-0.21.0.jar**, SHA-256 `0fd29cc268d46afcec18b1b3a124c98f7c3f57fdf9a9efb70c7e66e4ab5ca6d0`. The exact list, with the links and the SHA-256 of each file, is [`latest.json`](https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/latest.json); if it names a newer version than this page, `latest.json` is right.
+- Minecraft: Java Edition **26.3** with **Fabric Loader 0.20.1** (0.19.0 or newer works), **Fabric API 0.165.0+26.3** and **gunplay-0.27.0.jar**, SHA-256 `471f451de04998b2f071d1c366b520f3ef821ca4a47f0330e3b857416cb205ec`. The exact list, with the links and the SHA-256 of each file, is [`latest.json`](https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/latest.json); if it names a newer version than this page, `latest.json` is right.
 - In a **game folder of its own**, so the person's other worlds, mods and settings stay as they are.
 - A "Gunplay" entry in their launcher that starts it.
 
@@ -27,8 +27,9 @@ You are helping a person install the Minecraft mod **Gunplay** so they can join 
 1. **Look first.**
    - Is `prismlauncher` running? If so, ask the person to close it and the game. Do not kill it yourself.
    - Is Prism there already (`%LOCALAPPDATA%\Programs\PrismLauncher\prismlauncher.exe`, or a folder `%APPDATA%\PrismLauncher`)? Then the script leaves the program as it is and only adds one instance. If they use a portable Prism in a folder of its own, give the script that folder: `-Data "<folder>"`.
-   - Is there an instance folder called `Gunplay` in Prism's instances already? If it holds `gunplay-installer.txt`, this is an update: tell the person that the Gunplay and Fabric API files in it will be replaced and worlds, settings and other mods kept, and go on when they say yes. If it does not, the script stops by itself: ask the person what it is.
-2. **Get the script and read it.** Download <https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/install-prism.ps1> to a temporary folder and read all of it. It should do only what its first lines say: read `latest.json`, fetch the files named there, check each SHA-256, run Prism's official installer if Prism is missing, and write one instance folder called `Gunplay`. If it does anything else, do not run it and tell the person.
+   - Is there an instance folder called `Gunplay` or `Gunplay-Prism` with a `gunplay-*.jar` in its mods already? Then this is an update, and the person has asked for it: the script swaps the Gunplay and Fabric API files there and keeps worlds, settings and other mods. Do not ask again, just go on.
+   - Gunplay may be in the official launcher instead (`%APPDATA%\.minecraft-gunplay` exists) and Prism not on the PC at all. Then use the next section instead: that updates it in seconds.
+2. **Get the script and read it.** Download <https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/install-prism.ps1> to a temporary folder and read all of it. It should do only what its first lines say: read `latest.json`, fetch the files named there, check each SHA-256, run Prism's official installer if Prism is missing, and write one instance folder called `Gunplay` (or update the one that is there). If it does anything else, do not run it and tell the person.
 3. **Run it** (say first that Prism Launcher will be installed, if it is missing):
    ```powershell
    powershell -NoProfile -ExecutionPolicy Bypass -File <path>\install-prism.ps1
@@ -47,7 +48,7 @@ Taking it out again: right-click the instance "Gunplay" in Prism and delete it (
 1. **Look first.**
    - `%APPDATA%\.minecraft\launcher_profiles.json` or `launcher_profiles_microsoft_store.json` exists. If neither does, the launcher is not installed or was never started: ask them to install it from <https://www.minecraft.net/download>, start it once and log in. If they use another launcher, go to "Other launchers" below.
    - The launcher and the game are closed (no `MinecraftLauncher` or `Minecraft` process). If they are open, ask the person to close them. Do not kill them yourself.
-   - Whether `%APPDATA%\.minecraft-gunplay` exists already. If it does, this is an update: tell the person that the Gunplay and Fabric API files in its `mods` folder will be replaced and everything else there is kept, and go on when they say yes.
+   - Whether `%APPDATA%\.minecraft-gunplay` exists already. If it does, this is an update: the Gunplay and Fabric API files in its `mods` folder are replaced and everything else there is kept. Go on without asking.
 2. **Get the script and read it.** Download <https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/install.ps1> to a temporary folder. Read all of it (about 110 lines). It should do only what its first lines say: read `latest.json`, fetch the files named there and one profile file from `meta.fabricmc.net`, check each SHA-256, write into `%APPDATA%\.minecraft-gunplay` and `%APPDATA%\.minecraft\versions`, and add one entry with the key `gunplay-mod` to the launcher's profile lists after copying each list to `<name>.before-gunplay`. If it does anything else, do not run it and tell the person.
 3. **Run it.**
    ```powershell
@@ -55,7 +56,7 @@ Taking it out again: right-click the instance "Gunplay" in Prism and delete it (
    ```
    It ends with "Done." or with one message that says what is wrong.
 4. **Check.**
-   - `%APPDATA%\.minecraft-gunplay\mods` holds `gunplay-0.21.0.jar` and `fabric-api-0.165.0+26.3.jar`, and `Get-FileHash` gives the SHA-256 values in `latest.json`.
+   - `%APPDATA%\.minecraft-gunplay\mods` holds `gunplay-0.27.0.jar` and `fabric-api-0.165.0+26.3.jar`, and `Get-FileHash` gives the SHA-256 values in `latest.json`.
    - `%APPDATA%\.minecraft\versions\fabric-loader-0.20.1-26.3\fabric-loader-0.20.1-26.3.json` exists.
    - Each launcher profile list that exists is still valid JSON and has `profiles."gunplay-mod"` with `gameDir` set to the Gunplay folder.
 5. **Tell the person:** open the Minecraft Launcher, pick "Gunplay" in the list next to the Play button, press Play. The first start downloads Minecraft 26.3 and takes a few minutes. To join their friend: Multiplayer, Direct Connection, paste the address the friend sent. Keys: left mouse shoots, right mouse aims, R reloads, E uses things, V is the knife.
