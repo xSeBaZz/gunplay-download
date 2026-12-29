@@ -13,5 +13,22 @@
       "url": "https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/0.165.0+26.3/fabric-api-0.165.0+26.3.jar",
       "sha256": "18442E2AD466D6EF41C37DBB4CB68495E6CA6658B1F1EE9BE76143D155EF2C88"
     }
-  ]
+  ],
+  "prism": {
+    "version": "12.0.0",
+    "components": [
+      { "uid": "org.lwjgl3", "version": "3.4.3", "dependencyOnly": true },
+      { "uid": "net.minecraft", "version": "26.3", "important": true },
+      { "uid": "net.fabricmc.intermediary", "version": "26.3", "dependencyOnly": true },
+      { "uid": "net.fabricmc.fabric-loader", "version": "0.20.1" }
+    ],
+    "x64": {
+      "url": "https://github.com/PrismLauncher/PrismLauncher/releases/download/12.0.0/PrismLauncher-Windows-MSVC-Setup-12.0.0.exe",
+      "sha256": "13EC8066B9AC3F05D6A9ED75DBC7614DF9153D925A9E2DEE2E2A7F9789EB32A1"
+    },
+    "arm64": {
+      "url": "https://github.com/PrismLauncher/PrismLauncher/releases/download/12.0.0/PrismLauncher-Windows-MSVC-arm64-Setup-12.0.0.exe",
+      "sha256": "F7687379323C0F5885E642959230E07AD10B02893E3AF20910C5779E47600295"
+    }
+  }
 }
