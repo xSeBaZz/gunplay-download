@@ -4,11 +4,30 @@ A Minecraft mod about guns that feel good to shoot, and rounds of zombies to sho
 
 You need your own Minecraft: Java Edition account. Everybody who plays together needs the same Gunplay version.
 
+## Update
+
+Close the game and the launcher. Then either
+
+- double-click **Oppdater Gunplay** on your desktop, or
+- write **oppdater gunplay** to Claude Code (or Codex) on that PC.
+
+Both are there once you have installed or updated one time in one of the ways below. Everybody who plays together has to update.
+
+## Install or update with one line (Windows, no AI)
+
+Open PowerShell, paste this and press Enter:
+
+```powershell
+irm https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/gunplay.ps1 | iex
+```
+
+[`gunplay.ps1`](gunplay.ps1) finds the Gunplay you have and updates it, or installs it with Prism Launcher. Your worlds and settings are kept and no other Minecraft is touched. It leaves a few small files so that the next update is easy, and says which: "Oppdater Gunplay" on the desktop, a copy of itself in `%APPDATA%\Gunplay`, and, only if you use Claude Code or Codex, a short text file (a skill) that tells it what "oppdater gunplay" means. `gunplay.ps1 -Forget` takes them away.
+
 ## Install or update with an AI (Windows)
 
 If you have an AI that can run commands on your computer (Claude Code, for example), paste this:
 
-> Install or update the Minecraft mod Gunplay on this PC. Follow "Windows with Prism Launcher" in https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/AI-INSTALL.md. It works from nothing and for updates, so do not ask me about what you can check yourself. Do not touch any other Minecraft, never ask for my password, and tell me when I can press Launch.
+> Install or update the Minecraft mod Gunplay on this PC: follow https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/AI-INSTALL.md. Find out yourself what is here already. You may leave behind the small files it names, so that "oppdater gunplay" is enough next time. Do not touch any other Minecraft, never ask for my password, and tell me when I can press Launch.
 
 It installs [Prism Launcher](https://prismlauncher.org) if you do not have it and makes an instance called "Gunplay" with Minecraft 26.3, Fabric and the mod. Your ordinary Minecraft and other instances are left alone. A chat AI that cannot run commands can only talk you through the steps by hand below.
 
@@ -19,7 +38,7 @@ It installs [Prism Launcher](https://prismlauncher.org) if you do not have it an
    `https://github.com/xSeBaZz/gunplay-download/raw/main/files/Gunplay-Prism.zip`
 3. Pick the new instance and press **Launch**. The first start downloads Minecraft and takes a few minutes.
 
-## Install with one command (Windows)
+## Install with one command, launcher of your choice (Windows)
 
 Close the launcher and the game, open PowerShell and run one of these. Each script is short and says at its top what it does; read it first if you like.
 
@@ -34,10 +53,6 @@ With the official Minecraft Launcher ([`install.ps1`](install.ps1), `-Undo` at t
 ```powershell
 iwr https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/install.ps1 -OutFile "$env:TEMP\gunplay-install.ps1"; powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\gunplay-install.ps1"
 ```
-
-## Update from an older version
-
-Close the game and the launcher, then use the same prompt or the same command as before, also if you imported the zip in Prism by hand. The old Gunplay file is replaced, your settings and worlds are kept.
 
 ## Install by hand with the official Minecraft Launcher
 

@@ -8,11 +8,24 @@ You are helping a person install the Minecraft mod **Gunplay** so they can join 
 - In a **game folder of its own**, so the person's other worlds, mods and settings stay as they are.
 - A "Gunplay" entry in their launcher that starts it.
 
-## Which way
+## Quick way (Windows): one script for new installs and updates
 
-- **Prism Launcher (the usual way, works from nothing):** "Windows with Prism Launcher" below. Use it unless the person asks for something else.
-- The official Minecraft Launcher, only if the person says they want to keep using it: "Windows with the official Minecraft Launcher".
-- First check that this is Windows. On a Mac or Linux go to the end of this page.
+1. If Minecraft or its launcher (`prismlauncher`, `MinecraftLauncher`) is running, ask the person to close it. Do not close it yourself.
+2. Download <https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/gunplay.ps1> to a temporary folder and read it. It finds out itself whether Gunplay is here already, and in which launcher, and runs [`install.ps1`](install.ps1) or [`install-prism.ps1`](install-prism.ps1) from this repository. It should do only what its first lines say.
+3. **Tell the person plainly what it leaves behind**, before you run it: a file "Oppdater Gunplay" on their desktop, a copy of the script in `%APPDATA%\Gunplay`, and, if they use Claude Code or Codex, one short text file (a skill) in that program's folder in their user folder, which tells it what "oppdater gunplay" means. If they do not want that, add `-NoWords`.
+4. Run it:
+   ```powershell
+   powershell -NoProfile -ExecutionPolicy Bypass -File <path>\gunplay.ps1
+   ```
+5. Check and tell them what is left as in the section for their launcher below (steps 4 and 5). Show them the path of the skill file if one was made, and say that from now on "oppdater gunplay" is enough, or a double-click on "Oppdater Gunplay" on the desktop. If you are another AI program that keeps such instructions somewhere else, you may offer to save the same two lines there (what the words mean, and the command that runs `%APPDATA%\Gunplay\gunplay.ps1`), but only when they say yes.
+
+`gunplay.ps1 -Forget` takes those small files away again and leaves Gunplay installed.
+
+## Which way, if the quick way does not fit
+
+- **Prism Launcher (the usual way, works from nothing):** "Windows with Prism Launcher" below.
+- The official Minecraft Launcher, only if the person says they want to use it: "Windows with the official Minecraft Launcher".
+- On a Mac or Linux go to the end of this page.
 
 ## Rules
 

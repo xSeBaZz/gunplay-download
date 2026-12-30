@@ -15,6 +15,7 @@
 #   powershell -NoProfile -ExecutionPolicy Bypass -File install-prism.ps1
 param(
     [string]$Data = $(if ($env:PRISMLAUNCHER_DATA_DIR) { $env:PRISMLAUNCHER_DATA_DIR } else { Join-Path $env:APPDATA 'PrismLauncher' }),
+    [switch]$UpdateOnly,                                # do nothing if this Prism has no Gunplay yet
     [string]$Program,                                   # prismlauncher.exe, if it is somewhere unusual
     [string]$Source = "https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main"
 )
@@ -59,6 +60,7 @@ try {
     # Prism itself
     $prism = FindPrism
     $config = Join-Path $Data 'prismlauncher.cfg'
+    if ($UpdateOnly -and -not (Test-Path -LiteralPath $config)) { return }
     if ($prism) { Write-Host "  Prism Launcher is here already: $prism" }
     elseif (Test-Path -LiteralPath $config) { Write-Host "  Prism Launcher has been used here already ($Data)" }
     else {
@@ -92,6 +94,7 @@ try {
                 }
             }
         }
+        if (-not $adopted -and $UpdateOnly) { return }
         if (-not $adopted -and (Test-Path -LiteralPath $home1)) {
             throw "There is already an instance folder $home1 without Gunplay in it, which this script did not make. Rename or remove it in Prism, then run this again."
         }
