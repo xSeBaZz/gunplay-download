@@ -1,6 +1,6 @@
 # Gunplay
 
-A Minecraft mod about guns that feel good to shoot, and rounds of zombies to shoot them at. This is a test version for friends: **Gunplay 0.27.0** for **Minecraft: Java Edition 26.3** with Fabric.
+A Minecraft mod about guns that feel good to shoot, and rounds of zombies to shoot them at. This is a test version for friends: **Gunplay 0.39.0** for **Minecraft: Java Edition 26.3** with Fabric.
 
 You need your own Minecraft: Java Edition account. Everybody who plays together needs the same Gunplay version.
 
@@ -57,12 +57,18 @@ With another launcher (Modrinth app, CurseForge): make a Minecraft 26.3 instance
 
 ## What is in the download
 
-- [`files/gunplay-0.27.0.jar`](files/gunplay-0.27.0.jar): the mod. SHA-256 `471f451de04998b2f071d1c366b520f3ef821ca4a47f0330e3b857416cb205ec`.
+- [`files/gunplay-0.39.0.jar`](files/gunplay-0.39.0.jar): the mod. SHA-256 `5ead08cea6d1c3ed10db4716d2cc1d7afec061402e9890bcee3175cd62504a54`.
 - Fabric API 0.165.0+26.3 by the FabricMC project (Apache License 2.0). The scripts fetch it from Fabric's own server; the zip holds an unchanged copy with its licence.
 - Fabric Loader 0.20.1 comes from Fabric's own server as well.
 
 ## Map data
 
 The map "Fengselet" is built from open map data: street and house outlines © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, available under the Open Database License (ODbL) 1.0; heights © [Kartverket](https://www.kartverket.no/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), simplified to blocks. The signs, shops and people in it are made up.
+
+## Music and sounds
+
+Music by Shane Ivers ([silvermansound.com](https://www.silvermansound.com)), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): "[The Witch Trial](https://www.silvermansound.com/free-music/the-witch-trial)" (cut and looped, parts of it louder), "[They Come At Night](https://www.silvermansound.com/free-music/they-come-at-night)", "[Against Time](https://www.silvermansound.com/free-music/against-time)", "[Endings](https://www.silvermansound.com/free-music/endings)", "[Fearful New World](https://www.silvermansound.com/free-music/fearful-new-world)", "[Chaise De l'Obscurité](https://www.silvermansound.com/free-music/chaise-de-lobscurite)", "[Hard Sell Hotel](https://www.silvermansound.com/free-music/hard-sell-hotel)" and "[The Gatekeepers](https://www.silvermansound.com/free-music/the-gatekeepers)" (whole, turned down, some with silence after them). The music may not be sold or passed on by itself.
+
+The other recorded sounds are cut from CC0 recordings; lists of them are inside the jar.
 
 Not made by, or connected to, Mojang or Microsoft, or any place the maps resemble.

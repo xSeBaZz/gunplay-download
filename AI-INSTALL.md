@@ -4,7 +4,7 @@ You are helping a person install the Minecraft mod **Gunplay** so they can join 
 
 ## What the result must be
 
-- Minecraft: Java Edition **26.3** with **Fabric Loader 0.20.1** (0.19.0 or newer works), **Fabric API 0.165.0+26.3** and **gunplay-0.27.0.jar**, SHA-256 `471f451de04998b2f071d1c366b520f3ef821ca4a47f0330e3b857416cb205ec`. The exact list, with the links and the SHA-256 of each file, is [`latest.json`](https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/latest.json); if it names a newer version than this page, `latest.json` is right.
+- Minecraft: Java Edition **26.3** with **Fabric Loader 0.20.1** (0.19.0 or newer works), **Fabric API 0.165.0+26.3** and **gunplay-0.39.0.jar**, SHA-256 `5ead08cea6d1c3ed10db4716d2cc1d7afec061402e9890bcee3175cd62504a54`. The exact list, with the links and the SHA-256 of each file, is [`latest.json`](https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/latest.json); if it names a newer version than this page, `latest.json` is right.
 - In a **game folder of its own**, so the person's other worlds, mods and settings stay as they are.
 - A "Gunplay" entry in their launcher that starts it.
 
@@ -56,7 +56,7 @@ Taking it out again: right-click the instance "Gunplay" in Prism and delete it (
    ```
    It ends with "Done." or with one message that says what is wrong.
 4. **Check.**
-   - `%APPDATA%\.minecraft-gunplay\mods` holds `gunplay-0.27.0.jar` and `fabric-api-0.165.0+26.3.jar`, and `Get-FileHash` gives the SHA-256 values in `latest.json`.
+   - `%APPDATA%\.minecraft-gunplay\mods` holds `gunplay-0.39.0.jar` and `fabric-api-0.165.0+26.3.jar`, and `Get-FileHash` gives the SHA-256 values in `latest.json`.
    - `%APPDATA%\.minecraft\versions\fabric-loader-0.20.1-26.3\fabric-loader-0.20.1-26.3.json` exists.
    - Each launcher profile list that exists is still valid JSON and has `profiles."gunplay-mod"` with `gameDir` set to the Gunplay folder.
 5. **Tell the person:** open the Minecraft Launcher, pick "Gunplay" in the list next to the Play button, press Play. The first start downloads Minecraft 26.3 and takes a few minutes. To join their friend: Multiplayer, Direct Connection, paste the address the friend sent. Keys: left mouse shoots, right mouse aims, R reloads, E uses things, V is the knife.
