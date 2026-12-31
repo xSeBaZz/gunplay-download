@@ -21,7 +21,7 @@ Open PowerShell, paste this and press Enter:
 irm https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/gunplay.ps1 | iex
 ```
 
-[`gunplay.ps1`](gunplay.ps1) finds the Gunplay you have and updates it, or installs it with Prism Launcher. Your worlds and settings are kept and no other Minecraft is touched. It leaves a few small files so that the next update is easy, and says which: "Oppdater Gunplay" on the desktop, a copy of itself in `%APPDATA%\Gunplay`, and, only if you use Claude Code or Codex, a short text file (a skill) that tells it what "oppdater gunplay" means. `gunplay.ps1 -Forget` takes them away.
+[`gunplay.ps1`](gunplay.ps1) finds the Gunplay you have, in the ordinary Minecraft Launcher or in Prism Launcher, and updates it there, also if you set it up yourself. If you do not have it, it installs it for the launcher you use. **You do not need Prism Launcher.** Your worlds and settings are kept and no other Minecraft is touched. It leaves a few small files so that the next update is easy, and says which: "Oppdater Gunplay" on the desktop, a copy of itself in `%APPDATA%\Gunplay`, and, only if you use Claude Code or Codex, a short text file (a skill) that tells it what "oppdater gunplay" means. `gunplay.ps1 -Forget` takes them away.
 
 ## Install or update with an AI (Windows)
 
@@ -29,30 +29,7 @@ If you have an AI that can run commands on your computer (Claude Code, for examp
 
 > Install or update the Minecraft mod Gunplay on this PC: follow https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/AI-INSTALL.md. Find out yourself what is here already. You may leave behind the small files it names, so that "oppdater gunplay" is enough next time. Do not touch any other Minecraft, never ask for my password, and tell me when I can press Launch.
 
-It installs [Prism Launcher](https://prismlauncher.org) if you do not have it and makes an instance called "Gunplay" with Minecraft 26.3, Fabric and the mod. Your ordinary Minecraft and other instances are left alone. A chat AI that cannot run commands can only talk you through the steps by hand below.
-
-## Install by hand with Prism Launcher
-
-1. Install Prism Launcher from <https://prismlauncher.org/download/windows> and open it. Answer yes to downloading Java automatically, and log in with the Microsoft account that owns Minecraft: Java Edition.
-2. Press **Add Instance**, choose **Import**, paste this link and press OK:
-   `https://github.com/xSeBaZz/gunplay-download/raw/main/files/Gunplay-Prism.zip`
-3. Pick the new instance and press **Launch**. The first start downloads Minecraft and takes a few minutes.
-
-## Install with one command, launcher of your choice (Windows)
-
-Close the launcher and the game, open PowerShell and run one of these. Each script is short and says at its top what it does; read it first if you like.
-
-With Prism Launcher ([`install-prism.ps1`](install-prism.ps1), installs Prism too if it is missing):
-
-```powershell
-iwr https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/install-prism.ps1 -OutFile "$env:TEMP\gunplay-prism.ps1"; powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\gunplay-prism.ps1"
-```
-
-With the official Minecraft Launcher ([`install.ps1`](install.ps1), `-Undo` at the end takes it out again):
-
-```powershell
-iwr https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/install.ps1 -OutFile "$env:TEMP\gunplay-install.ps1"; powershell -NoProfile -ExecutionPolicy Bypass -File "$env:TEMP\gunplay-install.ps1"
-```
+It works with the ordinary Minecraft Launcher (and with Prism Launcher, if that is what you use). Your ordinary Minecraft and other profiles are left alone. A chat AI that cannot run commands can only talk you through the steps by hand below.
 
 ## Install by hand with the official Minecraft Launcher
 
@@ -62,6 +39,13 @@ iwr https://raw.githubusercontent.com/xSeBaZz/gunplay-download/main/install.ps1 
 4. Open the launcher, pick the Fabric profile (its name has 26.3 in it) and press Play.
 
 With another launcher (Modrinth app, CurseForge): make a Minecraft 26.3 instance with Fabric and put the two files in its `mods` folder. On Mac and Linux the steps are the same; the mods folder is inside your Minecraft folder.
+
+## Install by hand with Prism Launcher
+
+1. Install Prism Launcher from <https://prismlauncher.org/download/windows> and open it. Answer yes to downloading Java automatically, and log in with the Microsoft account that owns Minecraft: Java Edition.
+2. Press **Add Instance**, choose **Import**, paste this link and press OK:
+   `https://github.com/xSeBaZz/gunplay-download/raw/main/files/Gunplay-Prism.zip`
+3. Pick the new instance and press **Launch**. The first start downloads Minecraft and takes a few minutes.
 
 ## Playing
 
